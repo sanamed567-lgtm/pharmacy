@@ -1,0 +1,17 @@
+{% extends "admin/change_list.html" %}
+
+{% block result_row %}
+    <tr class="{% cycle row1 row2 %}" data-object-id="{{ result.pk }}">
+        {% for item, value in result.items %}
+            {% admin_list_editable item=item %}
+                <td class="field-{{ item }}">{{ value }}</td>
+            {% endadmin_list_editable %}
+        {% endfor %}
+        <td class="field-print-invoice">
+            <a href="{% url 'admin:your_appname_invoice_print' result.pk %}" class="print-invoice-button">
+                Print Invoice
+            </a>
+        </td>
+    </tr>
+{% endblock %}
+ 

@@ -1,0 +1,20 @@
+<!-- add_item_form.html -->
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="Add Item">
+</form>
+
+{% if form.errors %}
+  <ul>
+      {% for field, errors in form.errors.items %}
+          {% if field != '__all__' %}
+          <li>{{form}}</li>
+          {% comment %} <li>{{ form[field].label_tag }}: {{ errors }}</li> {% endcomment %}
+          {% else %}
+              <li>{{ errors }}</li>
+          {% endif %}
+      {% endfor %}
+  </ul>
+{% endif %}
