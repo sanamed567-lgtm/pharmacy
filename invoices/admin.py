@@ -45,7 +45,7 @@ class InvoiceAdmin(admin.ModelAdmin):
     readonly_fields = ('get_total_amount',)
 
     def get_total_amount(self, obj):
-        return obj.total_amount
+        return obj.calculate_total_amount()
 
     get_total_amount.short_description = 'Total Amount'
 
@@ -58,7 +58,6 @@ class InvoiceAdmin(admin.ModelAdmin):
 
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)
-        obj.calculate_total_amount()
 
     def add_item_to_invoice(self, request, obj):
         if request.method == 'POST':
