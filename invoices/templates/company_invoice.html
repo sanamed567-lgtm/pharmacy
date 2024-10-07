@@ -1,0 +1,142 @@
+{% load custom_filters %}
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title> Order confirmation </title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width; initial-scale=1.0;" />
+<style type="text/css">
+  @import url(https://fonts.googleapis.com/css?family=Open+Sans:400,700);
+  body { margin: 0; padding: 0; background: #e1e1e1; }
+  div, p, a, li, td { -webkit-text-size-adjust: none; }
+  body { width: 100%; height: 100%; background-color: #e1e1e1; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  html { width: 100%; }
+  p { padding: 0 !important; margin: 0 !important; }
+  .visibleMobile { display: none; }
+  .hiddenMobile { display: block; }
+
+  @media only screen and (max-width: 600px) {
+    body { width: auto !important; }
+    table[class=fullTable] { width: 96% !important; clear: both; }
+    table[class=fullPadding] { width: 85% !important; clear: both; }
+    table[class=col] { width: 45% !important; }
+    .erase { display: none; }
+  }
+
+  @media only screen and (max-width: 420px) {
+    table[class=fullTable] { width: 100% !important; clear: both; }
+    table[class=fullPadding] { width: 85% !important; clear: both; }
+    table[class=col] { width: 100% !important; clear: both; }
+    table[class=col] td { text-align: left !important; }
+    .erase { display: none; font-size: 0; max-height: 0; line-height: 0; padding: 0; }
+    .visibleMobile { display: block !important; }
+    .hiddenMobile { display: none !important; }
+  }
+
+  th, td {
+    padding: 5px; /* Adjusted padding */
+  }
+
+  th {
+    border-bottom: 2px solid #000; /* Make the top line of the table bold */
+  }
+
+  td {
+    border-right: 1px solid #999; /* Make the lines a bit darker */
+    border-bottom: 1px solid #e4e4e4;
+  }
+
+  .estimate { 
+    font-size: 21px; 
+    color: #000; 
+    letter-spacing: -1px; 
+    font-family: 'Open Sans', sans-serif; 
+    line-height: 1; 
+    text-align: center; 
+    margin-bottom: 5px; /* Reduced space */
+  }
+
+  .doctor-date { 
+    font-size: 12px; 
+    color: #5b5b5b; 
+    font-family: 'Open Sans', sans-serif; 
+    line-height: 18px; 
+    margin: 0; /* Reduced space */
+    text-align: center; /* Center-aligned */
+  }
+</style>
+
+<!-- Header -->
+<table width="100%" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#e1e1e1">
+  <tr>
+    <td height="20"></td>
+  </tr>
+  <tr>
+    <td>
+      <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff" style="border-radius: 10px 10px 0 0;">
+        <tr class="hiddenMobile">
+          <td height="20"></td>
+        </tr>
+        <tr class="visibleMobile">
+          <td height="10"></td>
+        </tr>
+
+        <!-- Estimate and Date/Doctor Information -->
+        <tr>
+          <td>
+            <div class="estimate">Sana Pharmacy</div>
+            <div class="doctor-date"><small> Doctor: {{ doctor }} |{% now "j F Y" %}</small></div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- /Header -->
+
+<!-- Order Details -->
+<table width="100%" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#e1e1e1">
+  <tbody>
+    <tr>
+      <td>
+        <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff">
+          <tbody>
+            <tr>
+              <td>
+                <table width="480" border="0" cellpadding="0" cellspacing="0" align="center" class="fullPadding">
+                  <thead>
+                    <tr>
+                      <th style="font-size: 12px; font-family: 'Open Sans', sans-serif; color: #5b5b5b; padding-bottom: 10px;" width="10%" align="left">S.No</th>
+                      <th style="font-size: 12px; font-family: 'Open Sans', sans-serif; color: #5b5b5b; padding-bottom: 10px;" width="15%" align="center">Quantity</th>
+                      <th style="font-size: 12px; font-family: 'Open Sans', sans-serif; color: #5b5b5b; padding-bottom: 10px;" width="52%" align="left">Item</th>
+                      <th style="font-size: 12px; font-family: 'Open Sans', sans-serif; color: #5b5b5b; padding-bottom: 10px;" align="center">Rate</th>
+                      <th style="font-size: 12px; font-family: 'Open Sans', sans-serif; color: #1e2b33; padding-bottom: 10px;" align="right">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for item in invoice.invoiceitem_set.all %}
+                    <tr>
+                      <td style="font-size: 12px; font-family: 'Open Sans', sans-serif; line-height: 18px; vertical-align: top;">{{ forloop.counter }}</td>
+                      <td style="font-size: 12px; font-family: 'Open Sans', sans-serif; line-height: 18px; vertical-align: top;" align="center">{{ item.quantity }}</td>
+                      <td style="font-size: 12px; font-family: 'Open Sans', sans-serif; line-height: 18px; vertical-align: top; padding-left: 10px;">{{ item.item.name }}</td>
+                      <td style="font-size: 12px; font-family: 'Open Sans', sans-serif; color: #1e2b33; line-height: 18px; vertical-align: top;" align="right">{{ item.price }}</td>
+                      <td style="font-size: 12px; font-family: 'Open Sans', sans-serif; color: #1e2b33; line-height: 18px; vertical-align: top;" align="right">{{ item.price|multiply:item.quantity }}</td>
+                    </tr>
+                    {% endfor %}
+                    <!-- Total Row -->
+                    <tr>
+                      <td colspan="1" style="font-size: 12px; font-family: 'Open Sans', sans-serif; color: #5b5b5b;"></td>
+                      <td style="font-size: 12px; font-family: 'Open Sans', sans-serif; font-weight: bold;" align="center">{{ total_quantity }}</td>
+                      <td colspan="2" style="font-size: 12px; font-family: 'Open Sans', sans-serif; font-weight: bold;">Total</td>
+                      <td style="font-size: 12px; font-family: 'Open Sans', sans-serif; font-weight: bold;" align="right">{{ total_amount }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- /Order Details -->

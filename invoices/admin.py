@@ -27,6 +27,7 @@ class InvoiceItemInline(admin.TabularInline):
     class Media:
         js = (
             'custom_admin.js',
+            'invoices.js'
         )
     def item_total_amount(self, instance):
         if instance.item and instance.price:
@@ -38,7 +39,7 @@ class InvoiceItemInline(admin.TabularInline):
 @admin.register(Invoice)
 class InvoiceAdmin(admin.ModelAdmin):
     inlines = [InvoiceItemInline]
-    list_display = ('id', 'doctor', 'date', 'get_total_amount', 'print_invoice_link')
+    list_display = ('id', 'doctor', 'date', 'get_total_amount', 'print_invoice_link','print_company_invoice_link')
     list_filter = ('doctor',)
     search_fields = ('id', 'doctor__name')
     date_hierarchy = 'date'
@@ -51,35 +52,36 @@ class InvoiceAdmin(admin.ModelAdmin):
 
     def print_invoice_link(self, obj):
         url = reverse('print_invoice', args=[obj.pk])
-        return format_html('<a href="{}" class="button">Print Invoice</a>', url)
+        return format_html('<a href="{}" class="button">Invoice</a>', url)
+    
+    def print_company_invoice_link(self, obj):
+        url = reverse('print_company_invoice_view', args=[obj.pk])
+        return format_html('<a href="{}" class="button">Company Invoice</a>', url)
 
     print_invoice_link.allow_tags = True
-    print_invoice_link.short_description = 'Print Invoice'
+    print_invoice_link.short_description = 'Invoice'
+
+    print_company_invoice_link.allow_tags = True
+    print_company_invoice_link.short_description = 'Company Invoice'
 
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)
 
     def add_item_to_invoice(self, request, obj):
         if request.method == 'POST':
-            print("calling")
             form = AddItemForm(request.POST)
             print("form",form.is_valid())
             if form.is_valid():
-                print("is valid")
                 item_id = form.cleaned_data['item']
                 quantity = form.cleaned_data['quantity']
-                print("quantity 1", quantity)
                 price = form.cleaned_data['price']
                 item_instance = Item.objects.get(pk=item_id)
                 total_amount = price * quantity
                 if item_instance.quantity >= quantity:
                     InvoiceItem.objects.create(invoice=obj, item=item_instance, quantity=quantity, price=price, total_amount=total_amount)
-                    print("quantityjsjds", quantity)
                     # Update the stock in the database
                     item_instance.quantity -= quantity
-
                     item_instance.save()
-                    
                     self.message_user(request, "Item added successfully.")
                     return
                 else:
