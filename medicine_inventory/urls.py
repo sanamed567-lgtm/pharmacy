@@ -1,4 +1,4 @@
-from invoices.views import print_invoice,print_company_invoice_view
+from invoices.views import print_invoice,print_company_invoice_view,print_thermal_invoice_view
 from django.urls import path
 
 """medicine_inventory URL Configuration
@@ -23,4 +23,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('invoices/<int:invoice_id>/print/', print_invoice, name='print_invoice'),
     path('invoices//<int:invoice_id>/print', print_company_invoice_view, name='print_company_invoice_view'),
+    path('invoices//<int:invoice_id>/print/thermal', print_thermal_invoice_view, name='print_thermal_invoice_view'),
+
 ]

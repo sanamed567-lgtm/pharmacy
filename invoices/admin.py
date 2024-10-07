@@ -39,7 +39,7 @@ class InvoiceItemInline(admin.TabularInline):
 @admin.register(Invoice)
 class InvoiceAdmin(admin.ModelAdmin):
     inlines = [InvoiceItemInline]
-    list_display = ('id', 'doctor', 'date', 'get_total_amount', 'print_invoice_link','print_company_invoice_link')
+    list_display = ('id', 'doctor', 'date', 'get_total_amount', 'print_invoice_link','print_company_invoice_link', 'print_thermal_invoice_link')
     list_filter = ('doctor',)
     search_fields = ('id', 'doctor__name')
     date_hierarchy = 'date'
@@ -57,12 +57,19 @@ class InvoiceAdmin(admin.ModelAdmin):
     def print_company_invoice_link(self, obj):
         url = reverse('print_company_invoice_view', args=[obj.pk])
         return format_html('<a href="{}" class="button">Company Invoice</a>', url)
+    
+    def print_thermal_invoice_link(self, obj):
+        url = reverse('print_thermal_invoice_view', args=[obj.pk])
+        return format_html('<a href="{}" class="button">Small Invoice</a>', url)
 
     print_invoice_link.allow_tags = True
     print_invoice_link.short_description = 'Invoice'
 
     print_company_invoice_link.allow_tags = True
     print_company_invoice_link.short_description = 'Company Invoice'
+
+    print_thermal_invoice_link.allow_tags = True
+    print_thermal_invoice_link.short_description = 'Small Invoice'
 
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)
