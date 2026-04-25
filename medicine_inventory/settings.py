@@ -25,11 +25,21 @@ SECRET_KEY = 'django-insecure-eu=nsf_5fkll^dr#h3_nd!vyzz37=1p+%h91$^!am#4zp8(a^i
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+import os
 
+# CSRF trusted origins for all ngrok URLs
+CSRF_TRUSTED_ORIGINS = []
+
+NGROK_SUBDOMAIN = os.getenv('NGROK_SUBDOMAIN', '')  # Get a subdomain if you are using a custom one
+if NGROK_SUBDOMAIN:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{NGROK_SUBDOMAIN}.ngrok.io")
+
+# Alternatively, if using wildcard URLs or dynamic ngrok links in DEBUG mode
+if DEBUG:
+    CSRF_TRUSTED_ORIGINS.append("https://*.ngrok-free.app")
+    CSRF_TRUSTED_ORIGINS.append("https://*.ngrok.io")
 ALLOWED_HOSTS = ['*']
 
-
-# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -41,6 +51,7 @@ INSTALLED_APPS = [
     'doctors',
     'items',
     'invoices',
+    'django_select2',
 ]
 
 MIDDLEWARE = [
@@ -126,6 +137,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/3.2/howto/static-files/
 
 STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field

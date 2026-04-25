@@ -60,8 +60,6 @@ def print_company_invoice_view(request, invoice_id):
 
 def print_thermal_invoice_view(request, invoice_id):
     try:
-        print("thermal")
-        # Retrieve the invoice object
         invoice = Invoice.objects.get(pk=invoice_id)
         total_quantity = sum(item.quantity for item in invoice.invoiceitem_set.all())
         total_amount = sum(item.quantity * item.price for item in invoice.invoiceitem_set.all())
@@ -73,16 +71,11 @@ def print_thermal_invoice_view(request, invoice_id):
             'total_amount': total_amount,
             'doctor': doctor
         }
-        
-        # Render the content using the combined context
-        rendered_content = render(request, 'print_thermal_invoice.html', context)
-        
-        # Return the rendered content as an HttpResponse object
-        return HttpResponse(rendered_content)
-    
+
+        # Just return render directly
+        return render(request, 'print_thermal_invoice.html', context)
+
     except Exception as e:
         import traceback
         traceback.print_exc()
-        print("Error:", e)
-        # Handle exceptions appropriately
         return HttpResponse("An error occurred while generating the invoice.")

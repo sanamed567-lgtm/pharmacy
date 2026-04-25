@@ -1,109 +1,111 @@
 {% load custom_filters %}
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title> Order confirmation </title>
+<title>Order Confirmation</title>
 <meta name="robots" content="noindex,nofollow" />
 <meta name="viewport" content="width=device-width; initial-scale=1.0;" />
 <style type="text/css">
-  @import url(https://fonts.googleapis.com/css?family=Open+Sans:400,700);
-  body { 
-    margin: 0; 
-    padding: 0; 
-    background: #e1e1e1; 
-    font-family: 'Open Sans', sans-serif; 
-    font-size: 12px; 
-    line-height: 1.2;
+  
+  @media print {
+    body {
+      width: 79mm;
+    }
+
+    @page {
+      size: 79mm auto;
+      margin: 0;
+    }
   }
-  div, p, a, li, td { 
-    -webkit-text-size-adjust: none; 
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 10px;
+    line-height: 1.4;
   }
-  table { 
-    width: 100%; 
-    border-collapse: collapse; 
+
+  .container {
+    width: 100%;
+    max-width: 79mm;
+    /* Updated width for 79mm paper */
+    margin: 0 auto;
   }
-  th, td {
-    padding: 2px; /* Adjusted padding for thermal print */
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
   }
-  th {
-    border-bottom: 1px solid #000; /* Bold line */
-  }
+
+  th,
   td {
-    border-bottom: 1px solid #e4e4e4;
+    padding: 4px 2px;
+    /* Adjusted padding for space optimization */
+    font-size: 10px;
+    text-align: left;
   }
-  .estimate { 
-    font-size: 16px; 
-    color: #000; 
-    text-align: center; 
-    margin-bottom: 5px; /* Reduced space */
+
+  th {
+    border-bottom: 1px solid #000;
   }
-  .doctor-date { 
-    font-size: 10px; 
-    color: #5b5b5b; 
-    text-align: center; 
+
+  td {
+    border-bottom: 1px dashed #ddd;
+  }
+
+  .estimate {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .doctor-date {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .total {
+    font-weight: bold;
+    border-top: 1px dashed #000;
+  }
+
+  .right-align {
+    text-align: right;
+  }
+
+  .center-align {
+    text-align: center;
   }
 </style>
 
-<!-- Header -->
-<table align="center" bgcolor="#e1e1e1">
-  <tr>
-    <td>
-      <table bgcolor="#ffffff">
-        <tr>
-          <td>
-            <div class="estimate">Estimate</div>
-            <div class="doctor-date"><small> Doctor: {{ doctor }} | {% now "j F Y" %}</small></div>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
-<!-- /Header -->
+<div class="container">
+  <div class="estimate">Estimate</div>
+  <div class="doctor-date">Doctor: {{ doctor }} | {% now "j F Y" %}</div>
 
-<!-- Order Details -->
-<table align="center" bgcolor="#e1e1e1">
-  <tbody>
-    <tr>
-      <td>
-        <table bgcolor="#ffffff">
-          <tbody>
-            <tr>
-              <td>
-                <table width="100%">
-                  <thead>
-                    <tr>
-                      <th width="10%" align="left">S.No</th>
-                      <th width="20%" align="center">Qty</th>
-                      <th width="40%" align="left">Item</th>
-                      <th align="right">Rate</th>
-                      <th align="right">Total</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {% for item in invoice.invoiceitem_set.all %}
-                    <tr>
-                      <td align="left">{{ forloop.counter }}</td>
-                      <td align="center">{{ item.quantity }}</td>
-                      <td align="left">{{ item.item.name }}</td>
-                      <td align="right">{{ item.price }}</td>
-                      <td align="right">{{ item.price|multiply:item.quantity }}</td>
-                    </tr>
-                    {% endfor %}
-                    <!-- Total Row -->
-                    <tr>
-                      <td colspan="1"></td>
-                      <td align="center">{{ total_quantity }}</td>
-                      <td colspan="2">Total</td>
-                      <td align="right">{{ total_amount }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </td>
-    </tr>
-  </tbody>
-</table>
-<!-- /Order Details -->
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th class="center-align">Qty</th>
+        <th>Item</th>
+        <th class="right-align">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in invoice.invoiceitem_set.all %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td class="center-align">{{ item.quantity }}</td>
+        <td>{{ item.item.name }}</td>
+        <td class="right-align">{{ item.price|multiply:item.quantity }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="total">
+        <td colspan="2"></td>
+        <td>Total</td>
+        <td class="right-align">{{ total_amount }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

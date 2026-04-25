@@ -33,15 +33,17 @@
   }
 
   th, td {
-    padding: 5px; /* Adjusted padding */
+    padding: 5px;
+    font-weight: 700; /* Increased font weight for table cells */
   }
 
   th {
-    border-bottom: 2px solid #000; /* Make the top line of the table bold */
+    border-bottom: 2px solid #000;
+    font-weight: 800; /* Bold header for better emphasis */
   }
 
   td {
-    border-right: 1px solid #999; /* Make the lines a bit darker */
+    border-right: 1px solid #999;
     border-bottom: 1px solid #e4e4e4;
   }
 
@@ -53,6 +55,7 @@
     line-height: 1; 
     text-align: center; 
     margin-bottom: 5px; /* Reduced space */
+    font-weight: 800; /* Increased font weight */
   }
 
   .doctor-date { 
@@ -60,8 +63,9 @@
     color: #5b5b5b; 
     font-family: 'Open Sans', sans-serif; 
     line-height: 18px; 
-    margin: 0; /* Reduced space */
-    text-align: center; /* Center-aligned */
+    margin: 0; 
+    text-align: center;
+    font-weight: 600; /* Increased font weight */
   }
 </style>
 
@@ -83,7 +87,7 @@
         <!-- Estimate and Date/Doctor Information -->
         <tr>
           <td>
-            <div class="estimate">Sana Pharmacy</div>
+            <div class="estimate">Sana Medicine Company</div>
             <div class="doctor-date"><small> Doctor: {{ doctor }} |{% now "j F Y" %}</small></div>
           </td>
         </tr>

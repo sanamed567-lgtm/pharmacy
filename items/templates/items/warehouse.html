@@ -1,0 +1,49 @@
+{% extends 'base_site.html' %}
+
+{% block content %}
+  <h1>Warehouse Stock</h1>
+
+  {% if success_message %}
+    <div style="padding: 10px; border: 1px solid #4caf50; background: #e8f5e9; margin-bottom: 20px;">
+      {{ success_message }}
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <table>
+      {{ form.as_table }}
+    </table>
+    <button type="submit">Save Item</button>
+  </form>
+
+  {% if form.errors %}
+    <div style="color: #b71c1c; margin-top: 10px;">
+      Please fix the errors above.
+    </div>
+  {% endif %}
+
+  <h2>Current Stock</h2>
+  {% if items.exists %}
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Quantity</th>
+          <th>Expiry Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.expiry_date|default:'—' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No stock items yet.</p>
+  {% endif %}
+{% endblock %}

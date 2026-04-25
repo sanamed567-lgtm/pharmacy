@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 from .models import Invoice, InvoiceItem
-from .forms import AddItemForm
+from .forms import AddItemForm, DoctorSearchForm
 from items.models import Item
 from django import forms
 from django.shortcuts import render
@@ -9,12 +9,10 @@ from django.urls import reverse
 from django.db.models import F
 from django.contrib.admin.widgets import ForeignKeyRawIdWidget
 
-
 class InvoiceItemInlineForm(forms.ModelForm):
     class Meta:
         model = InvoiceItem
         fields = ['item', 'quantity']  # Remove 'price' from fields if it's not in the model
-
 
 class InvoiceItemInline(admin.TabularInline):
     model = InvoiceItem
@@ -30,15 +28,19 @@ class InvoiceItemInline(admin.TabularInline):
             'invoices.js'
         )
     def item_total_amount(self, instance):
-        if instance.item and instance.price:
-            return instance.price * instance.quantity
-        return 0
+        try:
+            if instance.item and instance.price:
+                return instance.price * instance.quantity
+            return 0
+        except Exception as e:
+            pass
 
     item_total_amount.short_description = 'Item Total Amount'
 
 @admin.register(Invoice)
 class InvoiceAdmin(admin.ModelAdmin):
     inlines = [InvoiceItemInline]
+    form = DoctorSearchForm
     list_display = ('id', 'doctor', 'date', 'get_total_amount', 'print_invoice_link','print_company_invoice_link', 'print_thermal_invoice_link')
     list_filter = ('doctor',)
     search_fields = ('id', 'doctor__name')
@@ -77,7 +79,6 @@ class InvoiceAdmin(admin.ModelAdmin):
     def add_item_to_invoice(self, request, obj):
         if request.method == 'POST':
             form = AddItemForm(request.POST)
-            print("form",form.is_valid())
             if form.is_valid():
                 item_id = form.cleaned_data['item']
                 quantity = form.cleaned_data['quantity']
